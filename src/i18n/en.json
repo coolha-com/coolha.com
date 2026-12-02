@@ -4,7 +4,7 @@
     "launch": "Coming soon",
     "media": "Media",
     "info": "Info",
-    "company": "Company",
+    "about": "About",
     "agent": "Agent",
     "rwa": "RWA",
     "contact": "Contact",
@@ -17,7 +17,7 @@
   "footer": {
     "media": "Media",
     "info": "Info",
-    "company": "Company",
+    "about": "About",
     "agent": "Agent",
     "rwa": "RWA",
     "contact": "Contact",
@@ -113,16 +113,12 @@
     "future_title": "A Trillion-Dollar Blue Ocean Market",
     "future_desc": "RWA is considered the core engine driving the next wave of Web3 growth. Coolha is committed to building a secure, compliant RWA infrastructure, connecting traditional financial institutions with decentralized networks, and bringing new life to more real-world assets on-chain."
   },
-  "company": {
-    "title": "Coolha Limited",
-    "intro": "Registered in Hong Kong, China in 2025, focused on Web3 blockchain technology application development and cutting-edge technology applications, hoping to change production relations and increase productivity through technology, contribute to the progress of world civilization, and make data and information ownable, trustworthy, and valuable.",
-    "web3_dev": "Web3 Technology Development",
-    "rwa_solution": "Digital Assets and RWA Tokenization Solutions",
-    "ai_growth": "AI Growth and Digital Marketing",
-    "brand_strategy": "Brand Strategy and Business Consulting",
+  "about": {
+    "title": "Coolha Technology",
+    "intro": "Founded in Hong Kong, China in 2025, focused on Web3 blockchain technology application development and cutting-edge scientific and technological applications, hoping to change production relations and increase productivity through technology and contribute to the progress of world civilization.",
     "join_us": "Join Us",
     "contact_us": "Contact Us",
-    "meta_description": "Registered in Hong Kong, China in 2025, focused on Web3 blockchain technology application development and cutting-edge technology applications, hoping to change production relations and increase productivity through technology, contribute to the progress of world civilization, and make data and information ownable, trustworthy, and valuable."
+    "meta_description": "Founded in Hong Kong, China in 2025, focused on Web3 blockchain technology application development and cutting-edge scientific and technological applications, hoping to change production relations and increase productivity through technology and contribute to the progress of world civilization."
   },
   "agent": {
     "hero_tag": "Web4 · Agent Economy",

@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         destination: "/:locale/agent",
         permanent: true,
       },
+      {
+        source: "/:locale(en|zh-Hans|zh-Hant)/company",
+        destination: "/:locale/about",
+        permanent: true,
+      },
     ]
   },
   webpack: config => {

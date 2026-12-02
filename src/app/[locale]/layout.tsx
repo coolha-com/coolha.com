@@ -105,11 +105,11 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Coolha Limited",
-              alternateName: "酷哈公司",
+              name: "Coolha Technology",
+              alternateName: "酷哈科技",
               url: "https://coolha.com",
-              description: "2025注册于中国香港，专注Web3区块链技术应用开发和前沿技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献，让数据信息可拥有、可信任、有价值。",
-              sameAs: ["https://x.com/coolha_com", "https://github.com/coolha-com", "https://www.linkedin.com/company/coolha/", "https://farcaster.xyz/coolha"],
+              description: "2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
+              sameAs: ["https://x.com/coolha_com", "https://github.com/coolha-com", "https://farcaster.xyz/coolha"],
               foundingDate: "2025-08-26",
               contactPoint: {
                 "@type": "ContactPoint",
@@ -119,12 +119,6 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
                 "availableLanguage": ["en", "zh-Hans", "zh-Hant"],
               },
               knowsAbout: ["Web3", "Blockchain", "AI Agents", "ERC-8004", "x402", "Smart Contracts", "Real World Assets", "Tokenization"],
-              makesOffer: [
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web3 技术开发" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "数字资产与 RWA 代币化解决方案" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI 增长与数字营销" } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "品牌战略与商业咨询" } },
-              ],
             }),
           }}
         />
@@ -140,7 +134,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
                   "name": "What is Coolha?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "2025注册于中国香港，专注Web3区块链技术应用开发和前沿技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献，让数据信息可拥有、可信任、有价值。",
+                    "text": "2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
                   },
                 },
                 {
@@ -157,14 +151,6 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "Real World Assets are tangible and intangible assets such as real estate, commodities, bonds, stocks, and carbon credits that are tokenized on blockchain for improved liquidity and transparency.",
-                  },
-                },
-                {
-                  "@type": "Question",
-                  "name": "What services does Coolha provide?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Web3 技术开发；数字资产与 RWA 代币化解决方案；AI 增长与数字营销；品牌战略与商业咨询。",
                   },
                 },
                 {
@@ -214,7 +200,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
               inLanguage: ["en", "zh-Hans", "zh-Hant"],
               publisher: {
                 "@type": "Organization",
-                name: "Coolha Limited",
+                name: "Coolha Technology",
                 url: SITE_URL,
               },
             }),

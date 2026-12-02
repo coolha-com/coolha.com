@@ -1,6 +1,6 @@
 ---
 title: 隐私政策
-description: 酷哈有限公司（Coolha Limited）的隐私政策。了解我们在您访问 https://coolha.com 时如何收集、使用和保护信息。
+description: 酷哈科技（Coolha Technology）的隐私政策。了解我们在您访问 https://coolha.com 时如何收集、使用和保护信息。
 breadcrumb: 隐私政策
 home: 首页
 onThisPage: 本页目录
@@ -18,9 +18,9 @@ tocAria: 目录
 
 ## 1. 引言 {#introduction}
 
-本隐私政策说明酷哈有限公司（Coolha Limited，下称「Coolha」、「我们」或「本公司」）在您访问我们的官方网站 [https://coolha.com](https://coolha.com)（下称「本网站」）时如何处理信息。
+本隐私政策说明酷哈科技（Coolha Technology，下称「Coolha」、「我们」或「本公司」）在您访问我们的官方网站 [https://coolha.com](https://coolha.com)（下称「本网站」）时如何处理信息。
 
-酷哈有限公司是一家在香港注册成立的公司。本政策仅适用于本网站及其一般性的公司信息与沟通功能。
+酷哈科技是一家在香港注册成立的公司。本政策仅适用于本网站及其一般性的公司信息与沟通功能。
 
 本政策并不自动适用于另行运营的产品、应用程序或服务；该等产品、应用程序或服务可能有其各自的隐私政策与条款。
 
@@ -161,6 +161,6 @@ Google 及其他提供商可能根据其各自的隐私政策及适用的服务�
 
 如对本隐私政策有疑问、查阅请求、更正请求或其他相关事宜，请联系：
 
-**酷哈有限公司（Coolha Limited）**  
+**酷哈科技（Coolha Technology）**  
 网站：[https://coolha.com](https://coolha.com)  
 电子邮箱：[help@coolha.com](mailto:help@coolha.com)

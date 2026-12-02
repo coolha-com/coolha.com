@@ -4,8 +4,8 @@ import { buildAlternates, toOgLocale } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
     const { locale } = await params
-    const t = await getTranslations({ locale, namespace: 'company' })
-    const alternates = buildAlternates('company', locale)
+    const t = await getTranslations({ locale, namespace: 'about' })
+    const alternates = buildAlternates('about', locale)
     const title = t('title')
     const description = t('meta_description')
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             siteName: 'Coolha',
             type: 'website',
             locale: toOgLocale(locale),
-            images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Coolha Limited' }],
+            images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Coolha Technology' }],
         },
         twitter: {
             card: 'summary_large_image',

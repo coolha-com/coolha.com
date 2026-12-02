@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
-import { RiGithubFill, RiLinkedinBoxFill, RiMailFill, RiTwitterXFill, RiWechatFill } from "react-icons/ri";
+import { RiGithubFill, RiMailFill, RiTwitterXFill, RiWechatFill } from "react-icons/ri";
 
 
 function MLink({ href, children }: any) {
@@ -46,10 +46,6 @@ export default function MediaLink() {
 
       <MLink href="https://github.com/coolha-com" >
         <RiGithubFill className="w-9 h-9 text-white/85" />
-      </MLink>
-
-      <MLink href="https://www.linkedin.com/company/coolha/" >
-        <RiLinkedinBoxFill className="w-9 h-9 text-white/85" />
       </MLink>
 
       {/*      <MLink href="https://farcaster.xyz/coolha" >

@@ -29,8 +29,8 @@ export default function Footer() {
                             <Link href={`/rwa`} prefetch={false} className="text-sm leading-6 text-white/55 transition-colors hover:text-white">
                                 {t("rwa")}
                             </Link>
-                            <Link href={`/company`} prefetch={false} className="text-sm leading-6 text-white/55 transition-colors hover:text-white">
-                                {t("company")}
+                            <Link href={`/about`} prefetch={false} className="text-sm leading-6 text-white/55 transition-colors hover:text-white">
+                                {t("about")}
                             </Link>
                         </div>
                     </div>
@@ -51,7 +51,7 @@ export default function Footer() {
 
                 <div className="mt-14 border-t border-white/10 pt-8 text-center">
                     <p className="text-xs leading-5 text-white/40">
-                        © 2026 Coolha Limited All Rights Reserved.
+                        © 2026 coolha.com All rights reserved.
                     </p>
                 </div>
             </div>

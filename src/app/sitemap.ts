@@ -3,7 +3,7 @@ import { MetadataRoute } from "next";
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://coolha.com";
   const locales = ["en", "zh-Hans", "zh-Hant"];
-  const routes = ["", "/company", "/agent", "/rwa", "/privacy", "/terms"];
+  const routes = ["", "/about", "/agent", "/rwa", "/privacy", "/terms"];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       if (route === "") {
         changeFrequency = "daily";
         priority = 1;
-      } else if (route === "/company") {
+      } else if (route === "/about") {
         changeFrequency = "weekly";
         priority = 0.8;
       } else if (route === "/agent" || route === "/rwa") {

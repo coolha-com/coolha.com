@@ -12,7 +12,7 @@ const NAV = [
   { href: "/", key: "home" },
   { href: "/agent", key: "agent" },
   { href: "/rwa", key: "rwa" },
-  { href: "/company", key: "company" },
+  { href: "/about", key: "about" },
 ] as const;
 
 function isActive(pathname: string, href: string) {
