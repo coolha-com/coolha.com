@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-description: Terms of Service of Coolha Technology. These Terms govern your access to and use of https://coolha.com.
+description: Terms of Service of Coolha. These Terms govern your access to and use of https://coolha.com.
 breadcrumb: Terms of Service
 home: Home
 onThisPage: On this page
@@ -18,7 +18,7 @@ tocAria: Table of contents
 
 ## 1. Introduction {#introduction}
 
-These Terms of Service ("Terms") govern your access to and use of the official website at [https://coolha.com](https://coolha.com) (the "Website"), operated by Coolha Technology ("Coolha", "we", "us", or "our").
+These Terms of Service ("Terms") govern your access to and use of the official website at [https://coolha.com](https://coolha.com) (the "Website"), operated by Coolha ("we", "us", or "our").
 
 By accessing or using the Website, you agree to these Terms. If you do not agree, please discontinue using the Website.
 
@@ -26,7 +26,7 @@ These Terms apply to the corporate Website only. Separately operated products, a
 
 ## 2. Purpose of the Website {#purpose}
 
-The Website provides general information about Coolha Technology, its business, technology activities, projects, and related announcements.
+The Website provides general information about Coolha, its business, technology activities, projects, and related announcements.
 
 Unless expressly stated otherwise, the Website is intended for informational and corporate communication purposes.
 
@@ -59,7 +59,7 @@ We may correct, update, remove, or replace content at any time.
 
 ## 5. Intellectual Property {#ip}
 
-Unless otherwise indicated, the Website and its original content, including text, graphics, visual designs, logos, branding, and other materials, are owned by Coolha Technology or used under appropriate licences.
+Unless otherwise indicated, the Website and its original content, including text, graphics, visual designs, logos, branding, and other materials, are owned by Coolha or used under appropriate licences.
 
 You may access and view Website content for lawful informational purposes.
 
@@ -109,7 +109,7 @@ Nothing in these Terms excludes any statutory rights, warranties, or protections
 
 ## 10. Limitation of Liability {#liability}
 
-To the fullest extent permitted by applicable law, Coolha Technology shall not be liable for indirect, incidental, special, exemplary, or consequential loss arising from or in connection with your use of, or inability to use, the Website.
+To the fullest extent permitted by applicable law, Coolha shall not be liable for indirect, incidental, special, exemplary, or consequential loss arising from or in connection with your use of, or inability to use, the Website.
 
 Nothing in these Terms excludes or limits liability for fraud, wilful misconduct, or any other liability that cannot lawfully be excluded or limited.
 
@@ -155,6 +155,6 @@ A failure or delay by Coolha in exercising any right under these Terms does not 
 
 For questions regarding these Terms, please contact:
 
-**Coolha Technology**  
+**Coolha**  
 Website: [https://coolha.com](https://coolha.com)  
 Email: [help@coolha.com](mailto:help@coolha.com)

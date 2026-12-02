@@ -105,8 +105,8 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Coolha Technology",
-              alternateName: "酷哈科技",
+              name: "Coolha",
+              alternateName: "酷哈",
               url: "https://coolha.com",
               description: "2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
               sameAs: ["https://x.com/coolha_com", "https://github.com/coolha-com", "https://farcaster.xyz/coolha"],
@@ -200,7 +200,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
               inLanguage: ["en", "zh-Hans", "zh-Hant"],
               publisher: {
                 "@type": "Organization",
-                name: "Coolha Technology",
+                name: "Coolha",
                 url: SITE_URL,
               },
             }),

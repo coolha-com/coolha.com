@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: Privacy Policy of Coolha Technology. Learn how we collect, use, and protect information when you visit https://coolha.com.
+description: Privacy Policy of Coolha. Learn how we collect, use, and protect information when you visit https://coolha.com.
 breadcrumb: Privacy Policy
 home: Home
 onThisPage: On this page
@@ -18,9 +18,9 @@ tocAria: Table of contents
 
 ## 1. Introduction {#introduction}
 
-This Privacy Policy explains how Coolha Technology ("Coolha", "we", "us", or "our") handles information when you visit our official website at [https://coolha.com](https://coolha.com) (the "Website").
+This Privacy Policy explains how Coolha ("we", "us", or "our") handles information when you visit our official website at [https://coolha.com](https://coolha.com) (the "Website").
 
-Coolha Technology is a company incorporated in Hong Kong. This Policy applies to the Website and its general corporate information and communication functions only.
+This Policy applies to the Website and its general information and communication functions only.
 
 It does not automatically apply to separately operated products, applications, or services that may have their own privacy policies and terms.
 
@@ -161,6 +161,6 @@ Any revised version will be published on this page with an updated "Last Updated
 
 For questions, access requests, correction requests, or other matters relating to this Privacy Policy, please contact:
 
-**Coolha Technology**  
+**Coolha**  
 Website: [https://coolha.com](https://coolha.com)  
 Email: [help@coolha.com](mailto:help@coolha.com)

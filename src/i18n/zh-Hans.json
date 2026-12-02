@@ -28,13 +28,13 @@
     "terms": "条款"
   },
   "www": {
-    "title": "酷哈",
-    "brand": "Coolha 酷哈",
+    "title": "Coolha",
+    "brand": "Coolha",
     "subtitle1": "数字增长新动力，为创作者、品牌、社区、组织赋能",
     "subtitle2": "AI 连接 RWA，Agent 帮助管理你的资产和项目",
     "launch": "敬请期待",
     "meta_title": "链上智能体基础设施",
-    "meta_description": "Coolha 酷哈构建面向 Web4 智能体经济的链上基础设施：AI 对话、智能体执行、基于 ERC-8004 的智能体工厂与市场、x402 可编程支付，以及真实世界资产（RWA）代币化。"
+    "meta_description": "Coolha 构建面向 Web4 智能体经济的链上基础设施：AI 对话、智能体执行、基于 ERC-8004 的智能体工厂与市场、x402 可编程支付，以及真实世界资产（RWA）代币化。"
   },
   "product": {
     "tag": "Web3 智能体工具集",
@@ -114,7 +114,7 @@
     "future_desc": "RWA 被认为是推动下一轮 Web3 增长的核心引擎。Coolha 致力于构建安全、合规的 RWA 基础设施，连接传统金融机构与去中心化网络，让更多真实资产在链上焕发新生。"
   },
   "about": {
-    "title": "酷哈科技",
+    "title": "Coolha",
     "intro": "2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
     "join_us": "加入我们",
     "contact_us": "联系我们",

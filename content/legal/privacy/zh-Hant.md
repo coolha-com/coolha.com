@@ -1,6 +1,6 @@
 ---
 title: 私隱政策
-description: 酷哈科技（Coolha Technology）的私隱政策。了解我們在你瀏覽 https://coolha.com 時如何收集、使用及保護資訊。
+description: Coolha/酷哈的私隱政策。了解我們在你瀏覽 https://coolha.com 時如何收集、使用及保護資訊。
 breadcrumb: 私隱政策
 home: 首頁
 onThisPage: 本頁目錄
@@ -18,9 +18,9 @@ tocAria: 目錄
 
 ## 1. 引言 {#introduction}
 
-本私隱政策說明酷哈科技（Coolha Technology，下稱「Coolha」、「我們」或「本公司」）在你瀏覽我們的官方網站 [https://coolha.com](https://coolha.com)（下稱「本網站」）時如何處理資訊。
+本私隱政策說明 Coolha/酷哈（下稱「Coolha」、「我們」或「本公司」）在你瀏覽我們的官方網站 [https://coolha.com](https://coolha.com)（下稱「本網站」）時如何處理資訊。
 
-酷哈科技是一家在香港註冊成立的公司。本政策僅適用於本網站及其一般性的公司資訊與溝通功能。
+本政策僅適用於本網站及其一般性的資訊與溝通功能。
 
 本政策並不自動適用於另行營運的產品、應用程式或服務；該等產品、應用程式或服務可能有其各自的私隱政策與條款。
 
@@ -161,6 +161,6 @@ Google 及其他提供商可能根據其各自的私隱政策及適用的服務�
 
 如對本私隱政策有疑問、查閱請求、改正請求或其他相關事宜，請聯絡：
 
-**酷哈科技（Coolha Technology）**  
+**Coolha/酷哈**  
 網站：[https://coolha.com](https://coolha.com)  
 電郵：[help@coolha.com](mailto:help@coolha.com)

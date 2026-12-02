@@ -1,10 +1,10 @@
-# Coolha · 酷哈
+# Coolha
 
 ![Coolha大.png](https://github.com/coolha-com/coolha.com/blob/main/public/logo/Coolha大.png?raw=true)
 
 ## 关于
 
-酷哈科技
+Coolha
 
 2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。
 

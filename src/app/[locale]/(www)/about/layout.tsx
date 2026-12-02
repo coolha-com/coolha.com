@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
             siteName: 'Coolha',
             type: 'website',
             locale: toOgLocale(locale),
-            images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Coolha Technology' }],
+            images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Coolha' }],
         },
         twitter: {
             card: 'summary_large_image',

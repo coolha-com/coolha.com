@@ -91,7 +91,7 @@ export function buildLegalJsonLd(doc: LoadedLegalDocument, pageUrl: string, home
       inLanguage: doc.meta.inLanguage,
       publisher: {
         "@type": "Organization",
-        name: "Coolha Technology",
+        name: "Coolha",
         url: "https://coolha.com",
       },
       datePublished: doc.meta.datePublished,
