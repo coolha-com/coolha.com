@@ -10,10 +10,6 @@ export default function page() {
   return (
     <main className="site-shell flex min-h-screen items-center px-6 py-32 md:px-12">
       <section className="glass-panel-strong mx-auto w-full max-w-4xl rounded-[2rem] p-8 sm:p-12 md:p-16">
-        <div className="mb-7 flex items-center gap-3">
-          <span className="h-px w-10 bg-[#C8F237]/70" />
-          <span className="quiet-label text-[11px] font-semibold">Coolha</span>
-        </div>
         <h1 className="text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl">
           {t("title")}
         </h1>
