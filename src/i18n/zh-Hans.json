@@ -1,6 +1,14 @@
 {
   "header": {
     "home": "首页",
+    "products": "产品服务",
+    "productsAgentbus": "智能体商业网络",
+    "productsAgentbusDesc": "面向中国市场的智能体商家市场，基于智能体标准协议构建的开放智能体商业网络发现层",
+    "productsDsh": "智能体商家插件",
+    "productsDshDesc": "一个开源 DeepSeek Harness 插件，用于让商家成为智能体商家的工具，一套可自持的经营能力封装到智能体",
+    "productsCompute": "智能模型算力平台",
+    "productsComingSoon": "即将推出",
+    "productsVisit": "访问网站",
     "launch": "敬请期待",
     "media": "媒体",
     "info": "信息",
@@ -16,6 +24,9 @@
   },
   "footer": {
     "media": "媒体",
+    "products": "产品",
+    "productsAgentbus": "智能体商业网络",
+    "productsDsh": "智能体商家插件",
     "info": "信息",
     "about": "关于",
     "agent": "智能体",
@@ -36,7 +47,7 @@
     "meta_description": "Coolha 构建面向 Web4 智能体经济的链上基础设施：AI 对话、智能体执行、基于 ERC-8004 的智能体工厂与市场、x402 可编程支付，以及真实世界资产（RWA）代币化。"
   },
   "product": {
-    "tag": "Web3 智能体工具集",
+    "tag": "智能体工具集",
     "subtitle": "让企业拥有、租用或出售可信链上智能体，开启智能体经济与智能化商业。",
     "showcase_eyebrow": "产品介绍",
     "showcase_1_title": "AI 对话",

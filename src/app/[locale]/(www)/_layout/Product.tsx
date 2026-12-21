@@ -6,11 +6,10 @@ import { useTranslations } from 'next-intl'
 import {
   RiRobot2Line,
   RiChatAiLine,
-  RiExchangeLine,
   RiFunctionLine,
   RiStore3Line,
   RiPuzzle2Line,
-  RiCloudLine,
+  RiCpuLine,
   RiImageLine,
 } from 'react-icons/ri'
 import {
@@ -26,10 +25,10 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 const iconMap = {
   chat: RiChatAiLine,
-  execution: RiExchangeLine,
+  execution: RiRobot2Line,
   factory: RiFunctionLine,
   marketplace: RiStore3Line,
-  token_api: RiCloudLine,
+  token_api: RiCpuLine,
   ecosystem: RiPuzzle2Line,
 } as const
 
@@ -78,7 +77,7 @@ export default function Product() {
       <div className="relative mx-auto max-w-6xl px-6 md:px-12">
         {/* Header */}
         <motion.div
-          initial={{y: 20}}
+          initial={{ y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -100,7 +99,7 @@ export default function Product() {
             return (
               <motion.div
                 key={key}
-                initial={{y: 20}}
+                initial={{ y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -140,7 +139,7 @@ function Showcase() {
       <div className="relative mx-auto max-w-6xl px-6 pt-24 md:px-12 md:pt-32">
         {/* Section header — matches the feature section above */}
         <motion.div
-          initial={{y: 20}}
+          initial={{ y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: EASE }}
@@ -157,7 +156,7 @@ function Showcase() {
           {showcaseShots.map((shot, index) => (
             <motion.div
               key={shot.src}
-              initial={{y: 24}}
+              initial={{ y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.6, ease: EASE, delay: index * 0.05 }}
@@ -198,7 +197,7 @@ function Showcase() {
 
         {/* Closing call to action — same button style as the header */}
         <motion.div
-          initial={{y: 20}}
+          initial={{ y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: EASE }}

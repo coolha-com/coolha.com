@@ -137,7 +137,7 @@ export default function AgentPage() {
       </section>
 
       {/* ========== Main Content ========== */}
-      <article className="relative mx-auto max-w-4xl px-6 pt-10 pb-32 md:px-12 md:pt-16">
+      <article className="relative mx-auto max-w-6xl px-6 pt-10 pb-32 md:px-12 md:pt-16">
         {/* Dawn Section */}
         <motion.div
           {...riseIn}

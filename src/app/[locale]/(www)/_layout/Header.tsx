@@ -1,8 +1,8 @@
 'use client'
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { RiCloseLine, RiMenuLine } from "react-icons/ri";
+import { RiArrowDownSLine, RiArrowRightLine, RiArrowRightUpLine, RiCloseLine, RiCpuLine, RiMenuLine } from "react-icons/ri";
 import Image from "next/image";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useTranslations } from "next-intl";
@@ -10,10 +10,78 @@ import { Button } from "@/components/ui/button";
 
 const NAV = [
   { href: "/", key: "home" },
+  { href: "/products", key: "products" },
   { href: "/agent", key: "agent" },
   { href: "/rwa", key: "rwa" },
   { href: "/about", key: "about" },
 ] as const;
+
+type Product = {
+    key: string;
+    href?: string;
+    comingSoon?: boolean;
+    icon?: string;
+    iconWidth?: number;
+    iconHeight?: number;
+    iconPlate?: string;
+    iconClass?: string;
+    mobileIconClass?: string;
+    cardLogo?: string;
+    cardLogoWidth?: number;
+    cardLogoHeight?: number;
+    cardLogoClass?: string;
+};
+
+const PRODUCTS: Product[] = [
+  {
+    key: "productsAgentbus",
+    href: "https://agentbus.top/",
+    icon: "/logo/agentbus.svg",
+    iconWidth: 32,
+    iconHeight: 32,
+    iconPlate: "",
+    iconClass: "size-9 rounded-lg",
+    mobileIconClass: "size-8 rounded-md",
+    cardLogo: "/logo/agentbus.svg",
+    cardLogoWidth: 32,
+    cardLogoHeight: 32,
+    cardLogoClass: "size-12 rounded-xl",
+  },
+  {
+    key: "productsDsh",
+    href: "https://agentbus.top/dsh-agent-business",
+    icon: "/logo/deepseek-mark.svg",
+    iconWidth: 24,
+    iconHeight: 24,
+    iconPlate: "bg-white",
+    iconClass: "size-5",
+    mobileIconClass: "size-4",
+    cardLogo: "/logo/deepseek-harness.svg",
+    cardLogoWidth: 187,
+    cardLogoHeight: 24,
+    cardLogoClass: "h-6 w-auto",
+  },
+  {
+    key: "productsCompute",
+    comingSoon: true,
+    iconPlate: "bg-white/[0.06]",
+  },
+];
+
+function ProductGlyph({ product, mobile = false }: { product: Product; mobile?: boolean }) {
+    if (product.icon) {
+        return (
+            <Image
+                src={product.icon}
+                alt=""
+                width={product.iconWidth ?? 32}
+                height={product.iconHeight ?? 32}
+                className={mobile ? (product.mobileIconClass ?? product.iconClass) : product.iconClass}
+            />
+        );
+    }
+    return <RiCpuLine className="size-5 text-[#C8F237]" />;
+}
 
 function isActive(pathname: string, href: string) {
   const clean = pathname.replace(/^\/(en|zh-Hans|zh-Hant)/, "") || "/";
@@ -124,13 +192,17 @@ function LinkMenu({ isMobile = false, pathname = "", onNavigate }: { isMobile?: 
         return (
             <>
                 {NAV.map((item) => (
-                    <MobileNavLink
-                        key={item.href}
-                        href={item.href}
-                        label={t(item.key)}
-                        active={isActive(pathname, item.href)}
-                        onClick={onNavigate}
-                    />
+                    item.key === "products" ? (
+                        <MobileProducts key={item.href} onNavigate={onNavigate} />
+                    ) : (
+                        <MobileNavLink
+                            key={item.href}
+                            href={item.href}
+                            label={t(item.key)}
+                            active={isActive(pathname, item.href)}
+                            onClick={onNavigate}
+                        />
+                    )
                 ))}
             </>
         );
@@ -139,6 +211,10 @@ function LinkMenu({ isMobile = false, pathname = "", onNavigate }: { isMobile?: 
     return (
         <>
             {NAV.map((item) => {
+                if (item.key === "products") {
+                    return <DesktopProducts key={item.href} pathname={pathname} />;
+                }
+
                 const active = isActive(pathname, item.href);
                 return (
                     <li key={item.href} className="list-none">
@@ -158,6 +234,279 @@ function LinkMenu({ isMobile = false, pathname = "", onNavigate }: { isMobile?: 
                 );
             })}
         </>
+    );
+}
+
+function DesktopProducts({ pathname }: { pathname: string }) {
+    const t = useTranslations('header');
+    const [open, setOpen] = useState(false);
+    const [active, setActive] = useState(0);
+    const rootRef = useRef<HTMLLIElement>(null);
+    const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    const cancelClose = () => {
+        if (closeTimer.current) {
+            clearTimeout(closeTimer.current);
+            closeTimer.current = null;
+        }
+    };
+
+    const show = () => {
+        cancelClose();
+        setOpen(true);
+    };
+
+    const hide = () => {
+        cancelClose();
+        closeTimer.current = setTimeout(() => setOpen(false), 160);
+    };
+
+    useEffect(() => {
+        return () => cancelClose();
+    }, []);
+
+    // 路由切换、点击外部、按 Esc、页面滚动时收起
+    useEffect(() => {
+        if (!open) return;
+
+        const onPointerDown = (event: PointerEvent) => {
+            if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+                setOpen(false);
+            }
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setOpen(false);
+        };
+        const onScroll = () => setOpen(false);
+
+        document.addEventListener("pointerdown", onPointerDown);
+        document.addEventListener("keydown", onKeyDown);
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown);
+            document.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("scroll", onScroll);
+        };
+    }, [open]);
+
+    useEffect(() => { setOpen(false); }, [pathname]);
+
+    const activeProduct = PRODUCTS[active];
+
+    return (
+        <li
+            ref={rootRef}
+            className="relative list-none"
+            onMouseEnter={show}
+            onMouseLeave={hide}
+        >
+            <button
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={open}
+                onClick={() => setOpen(true)}
+                className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    open
+                        ? "bg-white/[0.12] text-white"
+                        : "text-white/55 hover:bg-white/[0.06] hover:text-white"
+                }`}
+            >
+                {t("products")}
+                <RiArrowDownSLine className={`size-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+            </button>
+
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute left-0 top-full z-50 pt-2"
+                        style={{ transformOrigin: "top left" }}
+                    >
+                        <div className="glass-panel-strong w-[600px] max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 p-2">
+                            <div className="grid grid-cols-[max-content_minmax(0,1fr)] gap-2">
+                                <div className="flex flex-col justify-start gap-1 rounded-xl bg-[#151517] p-1.5">
+                                    {PRODUCTS.map((product, index) => (
+                                        <button
+                                            key={product.key}
+                                            type="button"
+                                            onMouseEnter={() => setActive(index)}
+                                            onFocus={() => setActive(index)}
+                                            onClick={() => setActive(index)}
+                                            className={`group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
+                                                active === index
+                                                    ? "bg-white/[0.10] text-white"
+                                                    : "text-white/60 hover:bg-white/[0.06] hover:text-white"
+                                            }`}
+                                        >
+                                            <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${product.iconPlate ?? ""}`}>
+                                                <ProductGlyph product={product} />
+                                            </span>
+                                            <span className="flex-1 whitespace-nowrap text-sm font-medium leading-snug">
+                                                {t(product.key)}
+                                            </span>
+                                            {product.comingSoon ? (
+                                                <span className="shrink-0 whitespace-nowrap rounded-full border border-[#C8F237]/25 bg-[#C8F237]/10 px-2 py-0.5 text-[10px] font-semibold leading-none text-[#C8F237]">
+                                                    {t("productsComingSoon")}
+                                                </span>
+                                            ) : (
+                                                <RiArrowRightLine
+                                                    className={`size-4 shrink-0 transition-colors ${
+                                                        active === index ? "text-white/60" : "text-white/25"
+                                                    }`}
+                                                />
+                                            )}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                {activeProduct.comingSoon ? (
+                                    <motion.div
+                                        key={activeProduct.key}
+                                        initial={{ opacity: 0, y: 4 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        transition={{ duration: 0.16 }}
+                                        className="product-preview-card relative flex min-h-[236px] cursor-default flex-col justify-between overflow-hidden rounded-xl p-5"
+                                    >
+                                        <div className="flex h-12 items-center gap-2.5">
+                                            <span className="flex size-12 items-center justify-center rounded-xl bg-[#141414]">
+                                                <RiCpuLine className="size-7 text-[#C8F237]" />
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <div className="text-sm font-semibold">{t(activeProduct.key)}</div>
+                                            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E6B00]">
+                                                <span className="size-1.5 rounded-full bg-[#4E6B00]" aria-hidden="true" />
+                                                {t("productsComingSoon")}
+                                            </span>
+                                        </div>
+                                    </motion.div>
+                                ) : (
+                                <motion.a
+                                    key={activeProduct.key}
+                                    href={activeProduct.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    initial={{ opacity: 0, y: 4 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.16 }}
+                                    className="product-preview-card group relative flex min-h-[236px] flex-col justify-between overflow-hidden rounded-xl p-5"
+                                >
+                                    <div className="flex h-12 items-center gap-2.5">
+                                        {activeProduct.cardLogo && (
+                                            <Image
+                                                src={activeProduct.cardLogo}
+                                                alt=""
+                                                width={activeProduct.cardLogoWidth ?? 32}
+                                                height={activeProduct.cardLogoHeight ?? 32}
+                                                className={activeProduct.cardLogoClass}
+                                            />
+                                        )}
+                                        {activeProduct.key === "productsAgentbus" && (
+                                            <span className="text-[24px] font-semibold leading-none tracking-tight text-[#1A1916]">
+                                                agentbus<span className="text-[#D65D0C]">.top</span>
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div>
+                                        <div className="text-sm font-semibold">{t(activeProduct.key)}</div>
+                                        <p className="mt-2 text-xs leading-relaxed text-black/55">
+                                            {t(`${activeProduct.key}Desc`)}
+                                        </p>
+                                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#4E6B00]">
+                                            {t("productsVisit")}
+                                            <RiArrowRightUpLine className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                                        </span>
+                                    </div>
+                                </motion.a>
+                                )}
+                            </div>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </li>
+    );
+}
+
+function MobileProducts({ onNavigate }: { onNavigate?: () => void }) {
+    const t = useTranslations('header');
+    const [open, setOpen] = useState(false);
+
+    return (
+        <div className="flex flex-col">
+            <button
+                type="button"
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
+                className={`flex items-center justify-between rounded-xl px-4 py-3 transition-colors ${
+                    open ? "bg-white/[0.12] text-white" : "text-white/65 hover:bg-white/[0.06] hover:text-white"
+                }`}
+            >
+                <span className="text-base font-medium">{t("products")}</span>
+                <RiArrowDownSLine className={`size-5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+            </button>
+
+            <AnimatePresence initial={false}>
+                {open && (
+                    <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                    >
+                        <div className="flex flex-col gap-1 px-2 pb-2 pt-1">
+                            {PRODUCTS.map((product) =>
+                                product.comingSoon ? (
+                                    <div
+                                        key={product.key}
+                                        className="flex items-start gap-3 rounded-xl bg-white/[0.04] p-3"
+                                    >
+                                        <span className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg ${product.iconPlate ?? ""}`}>
+                                            <ProductGlyph product={product} mobile />
+                                        </span>
+                                        <span className="min-w-0">
+                                            <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-white">
+                                                {t(product.key)}
+                                                <span className="shrink-0 whitespace-nowrap rounded-full border border-[#C8F237]/25 bg-[#C8F237]/10 px-2 py-0.5 text-[10px] font-semibold leading-none text-[#C8F237]">
+                                                    {t("productsComingSoon")}
+                                                </span>
+                                            </span>
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <a
+                                        key={product.key}
+                                        href={product.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={onNavigate}
+                                        className="flex items-start gap-3 rounded-xl bg-white/[0.04] p-3 transition-colors hover:bg-white/[0.08]"
+                                    >
+                                        <span className={`mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg ${product.iconPlate ?? ""}`}>
+                                            <ProductGlyph product={product} mobile />
+                                        </span>
+                                        <span className="min-w-0">
+                                            <span className="flex items-center gap-1 text-sm font-medium text-white">
+                                                {t(product.key)}
+                                                <RiArrowRightUpLine className="size-3.5 text-white/45" />
+                                            </span>
+                                            <span className="mt-1 block text-xs leading-relaxed text-white/50">
+                                                {t(`${product.key}Desc`)}
+                                            </span>
+                                        </span>
+                                    </a>
+                                )
+                            )}
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
     );
 }
 

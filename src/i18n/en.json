@@ -1,6 +1,14 @@
 {
   "header": {
     "home": "Home",
+    "products": "Products",
+    "productsAgentbus": "Agent Business Network",
+    "productsAgentbusDesc": "An agent merchant marketplace for the Chinese market — an open agent business network discovery layer built on agent standard protocols.",
+    "productsDsh": "Agent Merchant Plugin",
+    "productsDshDesc": "An open-source DeepSeek Harness plugin that turns merchants into agent merchants — a self-hostable operating capability packaged into an agent.",
+    "productsCompute": "Model Compute Platform",
+    "productsComingSoon": "Coming soon",
+    "productsVisit": "Visit site",
     "launch": "Coming soon",
     "media": "Media",
     "info": "Info",
@@ -16,6 +24,9 @@
   },
   "footer": {
     "media": "Media",
+    "products": "Products",
+    "productsAgentbus": "Agent Business Network",
+    "productsDsh": "Agent Merchant Plugin",
     "info": "Info",
     "about": "About",
     "agent": "Agent",
@@ -36,7 +47,7 @@
     "meta_description": "Coolha builds on-chain infrastructure for the Web4 agent economy: AI chat, agent execution, ERC-8004 agent identity and marketplace, x402 programmable payments, and real-world asset (RWA) tokenization."
   },
   "product": {
-    "tag": "Web3 Agent Tools",
+    "tag": "Agent Tools",
     "subtitle": "Enable enterprises to own, rent, or sell trusted on-chain agents, opening the era of the agent economy and intelligent business.",
     "showcase_eyebrow": "Product overview",
     "showcase_1_title": "AI Chat",
