@@ -8,7 +8,8 @@ export default function Footer() {
     return (
         <footer className="relative overflow-hidden border-t border-white/10 bg-[#0a0a0b]/70">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-[#C8F237]/60 to-transparent" />
-            <div className="mx-auto max-w-6xl px-6 py-16 lg:px-12">
+            <div className="px-6 py-16">
+                <div className="mx-auto w-full max-w-5xl md:px-3">
                 <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
                     {/* Media Column */}
                     <div className="flex flex-col gap-4">
@@ -53,6 +54,7 @@ export default function Footer() {
                     <p className="text-xs leading-5 text-white/40">
                         © 2026 coolha.com All rights reserved.
                     </p>
+                </div>
                 </div>
             </div>
         </footer>

@@ -108,7 +108,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
               name: "Coolha",
               alternateName: "酷哈",
               url: "https://coolha.com",
-              description: "2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
+              description: "2025创于中国香港，专注区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
               sameAs: ["https://x.com/coolha_com", "https://github.com/coolha-com", "https://farcaster.xyz/coolha"],
               foundingDate: "2025-08-26",
               contactPoint: {
@@ -134,7 +134,7 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
                   "name": "What is Coolha?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "2025创于中国香港，专注Web3区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
+                    "text": "2025创于中国香港，专注区块链技术应用开发和前沿科学技术应用，希望通过技术改变生产关系和提高生产力，为世界文明进步做贡献。",
                   },
                 },
                 {

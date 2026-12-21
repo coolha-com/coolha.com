@@ -36,7 +36,7 @@ export default function MediaLink() {
         <RiMailFill className="w-9 h-9 text-white/85" />
       </MLink>
 
-      <MLink href="https://mp.weixin.qq.com/s/ou6OinQvb0odJswnO2A5Dg" >
+      <MLink href="https://mp.weixin.qq.com/s/_veuKgIwvDYP66uKWUjAzw" >
         <RiWechatFill className="w-9 h-9 text-white/85" />
       </MLink>
 

@@ -42,7 +42,7 @@ const featureKeys = [
   'ecosystem',
 ] as const
 
-/** The four product screens shown in the product introduction below. */
+/** The three product screens shown in the product introduction below. */
 const showcaseShots = [
   {
     src: '/showcase/01-ai-chat.png',
@@ -57,13 +57,6 @@ const showcaseShots = [
     height: 736,
     titleKey: 'showcase_2_title',
     descKey: 'showcase_2_desc',
-  },
-  {
-    src: '/showcase/02-due-diligence.png',
-    width: 1414,
-    height: 734,
-    titleKey: 'showcase_3_title',
-    descKey: 'showcase_3_desc',
   },
   {
     src: '/showcase/03-rwa-market.png',
@@ -157,12 +150,6 @@ function Showcase() {
             <RiImageLine className="size-4" />
             <span>{t('showcase_eyebrow')}</span>
           </div>
-          <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-[-0.04em] text-white md:text-5xl">
-            {t('showcase_title')}
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-white/55 md:text-lg">
-            {t('showcase_desc')}
-          </p>
         </motion.div>
 
         {/* Screens */}
