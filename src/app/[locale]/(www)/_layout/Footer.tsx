@@ -24,11 +24,11 @@ export default function Footer() {
                     <div className="flex flex-col gap-4">
                         <h3 className="quiet-label text-xs font-semibold">{t("products")}</h3>
                         <div className="flex flex-col gap-3">
-                            <a href="https://agentbus.top/" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-sm leading-6 text-white/55 transition-colors hover:text-white">
+                            <a href="https://ai.coolha.com/" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-sm leading-6 text-white/55 transition-colors hover:text-white">
                                 {t("productsAgentbus")}
                                 <RiArrowRightUpLine className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                             </a>
-                            <a href="https://agentbus.top/dsh-agent-business" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-sm leading-6 text-white/55 transition-colors hover:text-white">
+                            <a href="https://ai.coolha.com/dsh-agent-business" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-sm leading-6 text-white/55 transition-colors hover:text-white">
                                 {t("productsDsh")}
                                 <RiArrowRightUpLine className="size-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                             </a>

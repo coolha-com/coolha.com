@@ -12,6 +12,7 @@ import {
   RiCpuLine,
   RiImageLine,
 } from 'react-icons/ri'
+import { TbRobot } from 'react-icons/tb'
 import {
   Card,
   CardIcon,
@@ -25,7 +26,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 const iconMap = {
   chat: RiChatAiLine,
-  execution: RiRobot2Line,
+  execution: TbRobot,
   factory: RiFunctionLine,
   marketplace: RiStore3Line,
   token_api: RiCpuLine,

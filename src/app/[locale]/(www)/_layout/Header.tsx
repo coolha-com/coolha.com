@@ -35,21 +35,21 @@ type Product = {
 const PRODUCTS: Product[] = [
   {
     key: "productsAgentbus",
-    href: "https://agentbus.top/",
-    icon: "/logo/agentbus.svg",
-    iconWidth: 32,
-    iconHeight: 32,
+    href: "https://ai.coolha.com/",
+    icon: "/logo/logo.png",
+    iconWidth: 36,
+    iconHeight: 36,
     iconPlate: "",
-    iconClass: "size-9 rounded-lg",
-    mobileIconClass: "size-8 rounded-md",
-    cardLogo: "/logo/agentbus.svg",
-    cardLogoWidth: 32,
-    cardLogoHeight: 32,
-    cardLogoClass: "size-12 rounded-xl",
+    iconClass: "size-9 rounded-full",
+    mobileIconClass: "size-8 rounded-full",
+    cardLogo: "/logo/logo.png",
+    cardLogoWidth: 48,
+    cardLogoHeight: 48,
+    cardLogoClass: "size-12 rounded-full",
   },
   {
     key: "productsDsh",
-    href: "https://agentbus.top/dsh-agent-business",
+    href: "https://ai.coolha.com/dsh-agent-business",
     icon: "/logo/deepseek-mark.svg",
     iconWidth: 24,
     iconHeight: 24,
@@ -406,8 +406,8 @@ function DesktopProducts({ pathname }: { pathname: string }) {
                                             />
                                         )}
                                         {activeProduct.key === "productsAgentbus" && (
-                                            <span className="text-[24px] font-semibold leading-none tracking-tight text-[#1A1916]">
-                                                agentbus<span className="text-[#D65D0C]">.top</span>
+                                            <span className="text-[24px] font-semibold leading-none tracking-tight text-[#0A0A0B]">
+                                                Coolha<span className="text-[#4E6B00]"> AI</span>
                                             </span>
                                         )}
                                     </div>
