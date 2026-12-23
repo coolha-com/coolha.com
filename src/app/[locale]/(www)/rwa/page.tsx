@@ -59,6 +59,7 @@ const TITLE_MOTION = {
 
 export default function RWAPage() {
   const t = useTranslations("rwa");
+  const tp = useTranslations("product");
 
   const advantages = [
     {
@@ -344,6 +345,35 @@ export default function RWAPage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-3xl -z-10">
           <div className="absolute inset-0 rounded-full bg-[#C8F237]/8 blur-[100px]" />
         </div>
+      </section>
+
+      {/* Tokenized Markets Showcase */}
+      <section className="mx-auto max-w-6xl px-6 pb-24 pt-12 md:px-12 md:pb-32">
+        <motion.div {...TITLE_MOTION} className="mx-auto mb-12 max-w-3xl space-y-4 text-center md:mb-16">
+          <h2 className="text-3xl font-semibold tracking-[-0.04em] text-white md:text-5xl">
+            {tp("showcase_4_title")}
+          </h2>
+          <p className="text-lg text-white/55">{tp("showcase_4_desc")}</p>
+        </motion.div>
+
+        <motion.div
+          initial={{ y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          whileHover={{ y: -4 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="glass-panel relative overflow-hidden rounded-3xl p-2 shadow-2xl transition-colors duration-300"
+        >
+          <Image
+            src="/showcase/03-rwa-market.png"
+            alt={`${tp("showcase_4_title")} — Coolha`}
+            width={1394}
+            height={738}
+            sizes="(min-width: 1024px) 1100px, 100vw"
+            loading="lazy"
+            className="w-full rounded-[1.1rem]"
+          />
+        </motion.div>
       </section>
     </main>
   )

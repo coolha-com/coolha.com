@@ -12,7 +12,7 @@ import {
   RiCpuLine,
   RiImageLine,
 } from 'react-icons/ri'
-import { TbRobot } from 'react-icons/tb'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardIcon,
@@ -26,7 +26,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 const iconMap = {
   chat: RiChatAiLine,
-  execution: TbRobot,
+  execution: RiRobot2Line,
   factory: RiFunctionLine,
   marketplace: RiStore3Line,
   token_api: RiCpuLine,
@@ -42,30 +42,50 @@ const featureKeys = [
   'ecosystem',
 ] as const
 
-/** The three product screens shown in the product introduction below. */
-const showcaseShots = [
-  {
-    src: '/showcase/01-ai-chat.png',
-    width: 1436,
-    height: 738,
-    titleKey: 'showcase_1_title',
-    descKey: 'showcase_1_desc',
-  },
+type ShowcaseItem = {
+  titleKey: string
+  descKey: string
+  src?: string
+  width?: number
+  height?: number
+}
+
+/** Product showcase items ordered as: AaaS, Assistant, Factory, Marketplace, Compute, Customization. */
+const showcaseShots: ShowcaseItem[] = [
   {
     src: '/showcase/02-aaas.png',
     width: 1418,
     height: 736,
-    titleKey: 'showcase_2_title',
+    titleKey: 'feature_chat_title',
     descKey: 'showcase_2_desc',
   },
   {
-    src: '/showcase/03-rwa-market.png',
-    width: 1394,
+    src: '/showcase/01-ai-chat.png',
+    width: 1436,
     height: 738,
-    titleKey: 'showcase_4_title',
-    descKey: 'showcase_4_desc',
+    titleKey: 'feature_execution_title',
+    descKey: 'showcase_1_desc',
   },
-] as const
+  {
+    titleKey: 'feature_factory_title',
+    descKey: 'feature_factory_desc',
+  },
+  {
+    src: '/showcase/04-agent-market.jpg',
+    width: 2000,
+    height: 1108,
+    titleKey: 'feature_marketplace_title',
+    descKey: 'feature_marketplace_desc',
+  },
+  {
+    titleKey: 'feature_token_api_title',
+    descKey: 'feature_token_api_desc',
+  },
+  {
+    titleKey: 'feature_ecosystem_title',
+    descKey: 'feature_ecosystem_desc',
+  },
+]
 
 export default function Product() {
   const t = useTranslations('product')
@@ -154,46 +174,54 @@ function Showcase() {
 
         {/* Screens */}
         <div className="mt-16 space-y-14 md:mt-24 md:space-y-20">
-          {showcaseShots.map((shot, index) => (
-            <motion.div
-              key={shot.src}
-              initial={{ y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.6, ease: EASE, delay: index * 0.05 }}
-            >
-              <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-10">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs tracking-[0.2em] text-[#C8F237]/80">
-                    0{index + 1}
-                  </span>
-                  <h3 className="text-xl font-semibold tracking-tight text-white md:text-2xl">
-                    {t(shot.titleKey)}
-                  </h3>
-                </div>
-                <p className="max-w-md text-sm font-light leading-relaxed text-white/55 md:text-right md:text-base">
-                  {t(shot.descKey)}
-                </p>
-              </div>
+          {showcaseShots.map((shot, index) => {
+            const number = String(index + 1).padStart(2, '0')
+            const hasImage = Boolean(shot.src && shot.width && shot.height)
 
-              {/* same frame treatment as the rest of the site's product visuals */}
+            return (
               <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.4, ease: EASE }}
-                className="glass-panel relative overflow-hidden rounded-3xl p-2 shadow-2xl transition-colors duration-300"
+                key={shot.titleKey}
+                initial={{ y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.6, ease: EASE, delay: index * 0.05 }}
+                className={hasImage ? undefined : 'glass-panel rounded-3xl px-6 py-7 md:px-8 md:py-8'}
               >
-                <Image
-                  src={shot.src}
-                  alt={`${t(shot.titleKey)} — Coolha`}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(min-width: 1024px) 1100px, 100vw"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  className="w-full rounded-[1.1rem]"
-                />
+                <div className={`${hasImage ? 'mb-5' : ''} flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-10`}>
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs tracking-[0.2em] text-[#C8F237]/80">
+                      {number}
+                    </span>
+                    <h3 className="text-xl font-semibold tracking-tight text-white md:text-2xl">
+                      {t(shot.titleKey)}
+                    </h3>
+                  </div>
+                  <p className="max-w-md text-sm font-light leading-relaxed text-white/55 md:text-right md:text-base">
+                    {t(shot.descKey)}
+                  </p>
+                </div>
+
+                {/* same frame treatment as the rest of the site's product visuals */}
+                {shot.src && shot.width && shot.height && (
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.4, ease: EASE }}
+                    className="glass-panel relative overflow-hidden rounded-3xl p-2 shadow-2xl transition-colors duration-300"
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={`${t(shot.titleKey)} — Coolha`}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes="(min-width: 1024px) 1100px, 100vw"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      className="w-full rounded-[1.1rem]"
+                    />
+                  </motion.div>
+                )}
               </motion.div>
-            </motion.div>
-          ))}
+            )
+          })}
         </div>
 
         {/* Closing call to action — same button style as the header */}
@@ -204,7 +232,7 @@ function Showcase() {
           transition={{ duration: 0.6, ease: EASE }}
           className="mx-auto mt-20 max-w-2xl text-center md:mt-28"
         >
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-4">
             <button
               type="button"
               disabled
@@ -213,12 +241,11 @@ function Showcase() {
             >
               {tw('launch')}
             </button>
-            <a
-              href="mailto:connect@coolha.com"
-              className="text-sm text-white/50 transition-colors duration-300 hover:text-white"
-            >
-              connect@coolha.com
-            </a>
+            <Button asChild variant="outline" className="h-12 px-7 text-base font-medium text-white/80">
+              <a href="mailto:connect@coolha.com">
+                connect@coolha.com
+              </a>
+            </Button>
           </div>
         </motion.div>
       </div>

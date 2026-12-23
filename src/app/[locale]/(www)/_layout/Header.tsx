@@ -50,16 +50,16 @@ const PRODUCTS: Product[] = [
   {
     key: "productsDsh",
     href: "https://ai.coolha.com/dsh-agent-business",
-    icon: "/logo/deepseek-mark.svg",
-    iconWidth: 24,
-    iconHeight: 24,
-    iconPlate: "bg-white",
-    iconClass: "size-5",
-    mobileIconClass: "size-4",
-    cardLogo: "/logo/deepseek-harness.svg",
-    cardLogoWidth: 187,
-    cardLogoHeight: 24,
-    cardLogoClass: "h-6 w-auto",
+    icon: "/logo/agentbus.svg",
+    iconWidth: 32,
+    iconHeight: 32,
+    iconPlate: "",
+    iconClass: "size-9 rounded-lg",
+    mobileIconClass: "size-8 rounded-md",
+    cardLogo: "/logo/agentbus.svg",
+    cardLogoWidth: 32,
+    cardLogoHeight: 32,
+    cardLogoClass: "size-12 rounded-xl",
   },
   {
     key: "productsCompute",
@@ -328,7 +328,7 @@ function DesktopProducts({ pathname }: { pathname: string }) {
                     >
                         <div className="glass-panel-strong w-[600px] max-w-[calc(100vw-2rem)] rounded-2xl border border-white/10 p-2">
                             <div className="grid grid-cols-[max-content_minmax(0,1fr)] gap-2">
-                                <div className="flex flex-col justify-start gap-1 rounded-xl bg-[#151517] p-1.5">
+                                <div className="flex flex-col justify-start gap-1 rounded-xl bg-black/25 p-1.5">
                                     {PRODUCTS.map((product, index) => (
                                         <button
                                             key={product.key}
@@ -372,14 +372,14 @@ function DesktopProducts({ pathname }: { pathname: string }) {
                                         className="product-preview-card relative flex min-h-[236px] cursor-default flex-col justify-between overflow-hidden rounded-xl p-5"
                                     >
                                         <div className="flex h-12 items-center gap-2.5">
-                                            <span className="flex size-12 items-center justify-center rounded-xl bg-[#141414]">
+                                            <span className="flex size-12 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06]">
                                                 <RiCpuLine className="size-7 text-[#C8F237]" />
                                             </span>
                                         </div>
                                         <div>
-                                            <div className="text-sm font-semibold">{t(activeProduct.key)}</div>
-                                            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#4E6B00]">
-                                                <span className="size-1.5 rounded-full bg-[#4E6B00]" aria-hidden="true" />
+                                            <div className="text-sm font-semibold text-white">{t(activeProduct.key)}</div>
+                                            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8F237]">
+                                                <span className="size-1.5 rounded-full bg-[#C8F237]" aria-hidden="true" />
                                                 {t("productsComingSoon")}
                                             </span>
                                         </div>
@@ -406,17 +406,17 @@ function DesktopProducts({ pathname }: { pathname: string }) {
                                             />
                                         )}
                                         {activeProduct.key === "productsAgentbus" && (
-                                            <span className="text-[24px] font-semibold leading-none tracking-tight text-[#0A0A0B]">
-                                                Coolha<span className="text-[#4E6B00]"> AI</span>
+                                            <span className="text-[24px] font-semibold leading-none tracking-tight text-white">
+                                                Coolha<span className="text-[#C8F237]"> AI</span>
                                             </span>
                                         )}
                                     </div>
                                     <div>
-                                        <div className="text-sm font-semibold">{t(activeProduct.key)}</div>
-                                        <p className="mt-2 text-xs leading-relaxed text-black/55">
+                                        <div className="text-sm font-semibold text-white">{t(activeProduct.key)}</div>
+                                        <p className="mt-2 text-xs leading-relaxed text-white/60">
                                             {t(`${activeProduct.key}Desc`)}
                                         </p>
-                                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#4E6B00]">
+                                        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#C8F237]">
                                             {t("productsVisit")}
                                             <RiArrowRightUpLine className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                                         </span>
