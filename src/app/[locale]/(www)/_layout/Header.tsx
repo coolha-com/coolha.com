@@ -90,7 +90,6 @@ function isActive(pathname: string, href: string) {
 }
 
 export default function Header() {
-    const t = useTranslations('header');
     const pathname = usePathname();
     // 顶部时铺满全宽，向下滚动后收缩为圆角胶囊
     const [scrolled, setScrolled] = useState(false);
@@ -132,14 +131,6 @@ export default function Header() {
 
                 <div className="flex items-center gap-3">
                     <LanguageSwitcher />
-                    <button
-                        type="button"
-                        disabled
-                        aria-disabled="true"
-                        className="hidden h-9 cursor-not-allowed items-center justify-center rounded-full bg-white/[0.09] px-5 text-xs font-semibold tracking-wide text-white/55 md:inline-flex"
-                    >
-                        {t("launch")}
-                    </button>
 
                     <Button
                         variant="ghost"

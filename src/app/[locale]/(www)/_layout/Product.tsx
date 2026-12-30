@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import {
   RiRobot2Line,
   RiChatAiLine,
@@ -11,6 +11,7 @@ import {
   RiPuzzle2Line,
   RiCpuLine,
   RiImageLine,
+  RiMailLine,
 } from 'react-icons/ri'
 import { Button } from '@/components/ui/button'
 import {
@@ -48,6 +49,11 @@ type ShowcaseItem = {
   src?: string
   width?: number
   height?: number
+  enImage?: {
+    src: string
+    width: number
+    height: number
+  }
 }
 
 /** Product showcase items ordered as: AaaS, Assistant, Factory, Marketplace, Compute, Customization. */
@@ -71,9 +77,14 @@ const showcaseShots: ShowcaseItem[] = [
     descKey: 'feature_factory_desc',
   },
   {
-    src: '/showcase/04-agent-market.jpg',
+    src: '/showcase/04-agent-market-zh.jpg',
     width: 2000,
-    height: 1108,
+    height: 1036,
+    enImage: {
+      src: '/showcase/04-agent-market-en.jpg',
+      width: 2000,
+      height: 1075,
+    },
     titleKey: 'feature_marketplace_title',
     descKey: 'feature_marketplace_desc',
   },
@@ -152,6 +163,7 @@ export default function Product() {
 function Showcase() {
   const t = useTranslations('product')
   const tw = useTranslations('www')
+  const locale = useLocale()
 
   return (
     <div id="product-showcase" className="relative">
@@ -176,7 +188,13 @@ function Showcase() {
         <div className="mt-16 space-y-14 md:mt-24 md:space-y-20">
           {showcaseShots.map((shot, index) => {
             const number = String(index + 1).padStart(2, '0')
-            const hasImage = Boolean(shot.src && shot.width && shot.height)
+            const image =
+              locale === 'en' && shot.enImage
+                ? shot.enImage
+                : shot.src && shot.width && shot.height
+                  ? { src: shot.src, width: shot.width, height: shot.height }
+                  : undefined
+            const hasImage = Boolean(image)
 
             return (
               <motion.div
@@ -202,17 +220,17 @@ function Showcase() {
                 </div>
 
                 {/* same frame treatment as the rest of the site's product visuals */}
-                {shot.src && shot.width && shot.height && (
+                {image && (
                   <motion.div
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.4, ease: EASE }}
                     className="glass-panel relative overflow-hidden rounded-3xl p-2 shadow-2xl transition-colors duration-300"
                   >
                     <Image
-                      src={shot.src}
+                      src={image.src}
                       alt={`${t(shot.titleKey)} — Coolha`}
-                      width={shot.width}
-                      height={shot.height}
+                      width={image.width}
+                      height={image.height}
                       sizes="(min-width: 1024px) 1100px, 100vw"
                       loading={index === 0 ? 'eager' : 'lazy'}
                       className="w-full rounded-[1.1rem]"
@@ -241,9 +259,10 @@ function Showcase() {
             >
               {tw('launch')}
             </button>
-            <Button asChild variant="outline" className="h-12 px-7 text-base font-medium text-white/80">
+            <Button asChild variant="outline" className="h-12 gap-2 px-7 text-base font-medium text-white/80">
               <a href="mailto:connect@coolha.com">
-                connect@coolha.com
+                <RiMailLine className="size-4" />
+                <span>connect@coolha.com</span>
               </a>
             </Button>
           </div>

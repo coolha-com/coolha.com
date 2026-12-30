@@ -14,6 +14,9 @@ import {
   RiPulseLine,
   RiContractLine,
   RiFingerprintLine,
+  RiRobot2Line,
+  RiExchangeDollarLine,
+  RiShieldKeyholeLine,
 } from "react-icons/ri";
 import {
   Card,
@@ -102,6 +105,32 @@ export default function RWAPage() {
     {
       title: t("use_case_carbon_title"),
       desc: t("use_case_carbon_desc"),
+    },
+    {
+      title: t("use_case_securities_title"),
+      desc: t("use_case_securities_desc"),
+    },
+    {
+      title: t("use_case_stocks_title"),
+      desc: t("use_case_stocks_desc"),
+    },
+  ]
+
+  const agentReadyPillars = [
+    {
+      icon: RiRobot2Line,
+      title: t("agent_ready_1_title"),
+      desc: t("agent_ready_1_desc"),
+    },
+    {
+      icon: RiExchangeDollarLine,
+      title: t("agent_ready_2_title"),
+      desc: t("agent_ready_2_desc"),
+    },
+    {
+      icon: RiShieldKeyholeLine,
+      title: t("agent_ready_3_title"),
+      desc: t("agent_ready_3_desc"),
     },
   ]
 
@@ -321,6 +350,50 @@ export default function RWAPage() {
               </Card>
             </motion.div>
           ))}
+        </div>
+      </section>
+
+      {/* Agent-Ready Digital Tokenization Section */}
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden py-24">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#C8F237]/7 via-transparent to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-6 md:px-12">
+          <motion.div {...TITLE_MOTION} className="mx-auto mb-16 max-w-3xl text-center">
+            <div className="glass-panel mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium text-[#DDFD7A]">
+              <RiRobot2Line className="size-4" />
+              <span>{t("agent_ready_tag")}</span>
+            </div>
+            <h2 className="text-3xl font-semibold tracking-[-0.04em] text-white md:text-5xl">
+              {t("agent_ready_title")}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-white/60">
+              {t("agent_ready_subtitle")}
+            </p>
+          </motion.div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {agentReadyPillars.map((pillar, idx) => (
+              <motion.div
+                key={pillar.title}
+                initial={{ y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, ease: EASE, delay: idx * 0.1 }}
+                className="flex"
+              >
+                <Card className="flex w-full flex-col">
+                  <CardIcon variant="accent">
+                    <pillar.icon className="size-6" />
+                  </CardIcon>
+                  <CardHeader>
+                    <CardTitle>{pillar.title}</CardTitle>
+                  </CardHeader>
+                  <CardDescription className="flex-1 leading-relaxed">
+                    {pillar.desc}
+                  </CardDescription>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
