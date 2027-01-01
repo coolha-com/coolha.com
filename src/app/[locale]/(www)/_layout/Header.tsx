@@ -30,6 +30,7 @@ type Product = {
     cardLogoWidth?: number;
     cardLogoHeight?: number;
     cardLogoClass?: string;
+    dynamicIconFromHref?: boolean;
 };
 
 const PRODUCTS: Product[] = [
@@ -46,6 +47,7 @@ const PRODUCTS: Product[] = [
     cardLogoWidth: 48,
     cardLogoHeight: 48,
     cardLogoClass: "size-12 rounded-full",
+    dynamicIconFromHref: true,
   },
   {
     key: "productsDsh",
@@ -68,15 +70,55 @@ const PRODUCTS: Product[] = [
   },
 ];
 
+function IndexedSiteIcon({
+    siteUrl,
+    fallbackSrc,
+    width,
+    height,
+    className,
+}: {
+    siteUrl: string;
+    fallbackSrc: string;
+    width: number;
+    height: number;
+    className?: string;
+}) {
+    const [failed, setFailed] = useState(false);
+    const src = failed ? fallbackSrc : `/api/site-icon?url=${encodeURIComponent(siteUrl)}`;
+    return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+            src={src}
+            alt=""
+            width={width}
+            height={height}
+            onError={() => setFailed(true)}
+            className={className}
+        />
+    );
+}
+
 function ProductGlyph({ product, mobile = false }: { product: Product; mobile?: boolean }) {
+    const className = mobile ? (product.mobileIconClass ?? product.iconClass) : product.iconClass;
     if (product.icon) {
+        if (product.dynamicIconFromHref && product.href) {
+            return (
+                <IndexedSiteIcon
+                    siteUrl={product.href}
+                    fallbackSrc={product.icon}
+                    width={product.iconWidth ?? 32}
+                    height={product.iconHeight ?? 32}
+                    className={className}
+                />
+            );
+        }
         return (
             <Image
                 src={product.icon}
                 alt=""
                 width={product.iconWidth ?? 32}
                 height={product.iconHeight ?? 32}
-                className={mobile ? (product.mobileIconClass ?? product.iconClass) : product.iconClass}
+                className={className}
             />
         );
     }
@@ -388,13 +430,23 @@ function DesktopProducts({ pathname }: { pathname: string }) {
                                 >
                                     <div className="flex h-12 items-center gap-2.5">
                                         {activeProduct.cardLogo && (
-                                            <Image
-                                                src={activeProduct.cardLogo}
-                                                alt=""
-                                                width={activeProduct.cardLogoWidth ?? 32}
-                                                height={activeProduct.cardLogoHeight ?? 32}
-                                                className={activeProduct.cardLogoClass}
-                                            />
+                                            activeProduct.dynamicIconFromHref && activeProduct.href ? (
+                                                <IndexedSiteIcon
+                                                    siteUrl={activeProduct.href}
+                                                    fallbackSrc={activeProduct.cardLogo}
+                                                    width={activeProduct.cardLogoWidth ?? 32}
+                                                    height={activeProduct.cardLogoHeight ?? 32}
+                                                    className={activeProduct.cardLogoClass}
+                                                />
+                                            ) : (
+                                                <Image
+                                                    src={activeProduct.cardLogo}
+                                                    alt=""
+                                                    width={activeProduct.cardLogoWidth ?? 32}
+                                                    height={activeProduct.cardLogoHeight ?? 32}
+                                                    className={activeProduct.cardLogoClass}
+                                                />
+                                            )
                                         )}
                                         {activeProduct.key === "productsAgentbus" && (
                                             <span className="text-[24px] font-semibold leading-none tracking-tight text-white">
